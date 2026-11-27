@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Accessibility: adjustable base font size (all rem-based sizes scale) */
+html[data-font='normal'] { font-size: 16px; }
+html[data-font='large'] { font-size: 18px; }
+html[data-font='xlarge'] { font-size: 20px; }
+
+body {
+  @apply bg-[#f4f8fa] text-ink-900 antialiased dark:bg-[#0b1820] dark:text-slate-100;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-card dark:border-white/10 dark:bg-[#11232d];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-[#0b1820];
+  }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-teal { @apply btn bg-teal-600 text-white hover:bg-teal-700; }
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-white text-ink-700 hover:bg-slate-50
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+  }
+  .btn-ghost { @apply btn text-ink-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-300
+      focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:focus:ring-brand-900;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-700 dark:text-slate-300; }
+  .muted { @apply text-ink-500 dark:text-slate-400; }
+  .section-title { @apply text-base font-bold text-ink-900 dark:text-white; }
+}
+
+/* Large-button mode (always on in the Elderly Parent view) */
+html.large-buttons .btn { @apply px-5 py-3.5 text-base rounded-2xl; }
+html.large-buttons .btn-sm { @apply px-4 py-2.5 text-sm; }
+html.large-buttons .input { @apply py-3.5 text-base; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.sos-pulse { animation: sos-pulse 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sos-pulse { animation: none; }
+}
+
+@keyframes toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-in { animation: toast-in 0.2s ease-out; }
+
+@media print {
+  aside, nav, header, .no-print { display: none !important; }
+  body { background: white !important; }
+  .card { box-shadow: none !important; border-color: #ddd !important; }
+  main { padding: 0 !important; }
+}
